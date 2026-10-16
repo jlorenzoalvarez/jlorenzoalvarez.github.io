@@ -1,0 +1,64 @@
+/*
+ * ALTERNATIVE PALETTE: blue ink and ivory.
+ * Replace the HTML stylesheet link with assets/css/style2.css to use this option.
+ * This imports the original layout and changes only colours.
+ * The original style.css remains the source of layout and responsive styles.
+ */
+@import url("./style.css");
+
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --surface: #edf1f5;
+  --ink: #202b38;
+  --muted: #647180;
+  --accent: #315a80;
+  --accent-soft: #e6edf5;
+  --line: #dce2e8;
+  --header-bg: rgb(251 250 247 / 95%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #18212c;
+    --surface: #222f3c;
+    --ink: #e6edf5;
+    --muted: #a4b3c4;
+    --accent: #9dbfdf;
+    --accent-soft: #283e53;
+    --line: #3c4d61;
+    --header-bg: rgb(24 33 44 / 95%);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #18212c;
+  --surface: #222f3c;
+  --ink: #e6edf5;
+  --muted: #a4b3c4;
+  --accent: #9dbfdf;
+  --accent-soft: #283e53;
+  --line: #3c4d61;
+  --header-bg: rgb(24 33 44 / 95%);
+}
+
+/* Neutralise only the original illustration; personal photographs keep their colours. */
+.profile-image[src*="quantum-portrait.svg"] {
+  filter: grayscale(1);
+}
+
+@media print {
+  :root, :root[data-theme='dark'], :root:not([data-theme='light']) {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #f5f5f5;
+    --ink: #000;
+    --muted: #444;
+    --accent: #000;
+    --accent-soft: #eee;
+    --line: #ccc;
+    --header-bg: #fff;
+  }
+}

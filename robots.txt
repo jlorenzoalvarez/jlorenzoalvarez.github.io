@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jlorenzoalvarez.github.io/sitemap.xml

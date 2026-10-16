@@ -1,0 +1,11 @@
+# Local files; the website itself has no dependency or build directories.
+.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
