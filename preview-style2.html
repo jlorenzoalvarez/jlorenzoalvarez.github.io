@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fbfaf7">
   <title>Jorge Lorenzo Álvarez</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon-blue.svg?v=palette-2">
-  <link rel="stylesheet" href="assets/css/style2.css">
-  <script src="assets/js/palette.js"></script>
+  <link rel="stylesheet" href="assets/css/style2.css?v=22e60718276f">
+  <script src="assets/js/palette.js?v=22e60718276f"></script>
   <script>
     try {
       const savedTheme = localStorage.getItem('academic-theme');
@@ -23,8 +23,8 @@
         ? savedTheme : (prefersDark ? 'dark' : 'light');
     } catch (_) { /* The default stylesheet also works without browser storage. */ }
   </script>
-  <script src="assets/js/content.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/content.js?v=19f73d238459" defer></script>
+  <script src="assets/js/main.js?v=ed535129ec81" defer></script>
 </head>
 <body data-page="index">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,31 +57,26 @@
   <div class="about-copy">
     <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> Quantum science</p>
     <h1 id="about-heading" class="name-heading"><span data-given-name>Jorge</span><br><span class="name-family" data-family-name>Lorenzo Álvarez</span></h1>
-    <a class="affiliation-link" href="https://www.ift.uam-csic.es/en/" data-institution><span data-affiliation>Instituto de Física Teórica · IFT – CSIC</span><span aria-hidden="true">↗</span></a>
+    <a class="affiliation-link" href="https://www.ift.uam-csic.es/en/" data-institution target="_blank" rel="noopener noreferrer"><span data-affiliation>Instituto de Física Teórica · IFT – CSIC</span><span aria-hidden="true">↗</span></a>
     <div class="bio" data-bio>
-      <p>I am a PhD student at the Instituto de Física Teórica (IFT – CSIC), supported by an FPI predoctoral contract with CSIC. I work under the supervision of Álvaro M. Alhambra.</p>
-      <p>I obtained my Master&#x27;s degree in Theoretical Physics at Universidad Autónoma de Madrid (UAM), with support from a JAE Intro grant. I completed my undergraduate studies at Universidad de La Laguna (ULL).</p>
-      <p>My research lies at the intersection of quantum information and many-body physics. My interests include open quantum systems, Gibbs state preparation, thermalization, and quantum algorithms and complexity.</p>
+      <p>I am a PhD student at the <a href="https://www.ift.uam-csic.es/en/" target="_blank" rel="noopener noreferrer">Instituto de Física Teórica (IFT – CSIC)</a>, supported by an FPI predoctoral contract with CSIC. I obtained my Master&#x27;s degree in Theoretical Physics at Universidad Autónoma de Madrid (UAM), with support from a JAE Intro grant. I completed my undergraduate studies at Universidad de La Laguna (ULL).</p>
+      <p>My research lies at the intersection of quantum information and many-body physics under the supervision of Álvaro M. Alhambra. My interests include open quantum systems, Gibbs state preparation, thermalization, and quantum algorithms and complexity.</p>
+      <p>You can contact me at <a href="mailto:jorge.lorenzo@ift.csic.es">jorge.lorenzo@ift.csic.es</a> and find out more about my career in <a href="cv.html">my CV</a>.</p>
     </div>
-    <div class="profile-links" data-profile-links><a href="https://github.com/jlorenzoalvarez">GitHub <span aria-hidden="true">↗</span></a></div>
   </div>
-  <aside class="profile-aside" aria-label="Profile illustration">
-    <div class="portrait-frame"><img class="profile-image" data-photo src="assets/images/quantum-portrait.svg" width="560" height="640" alt="Abstract illustration of intersecting quantum state trajectories"></div>
-    <p class="portrait-caption"><span class="status-dot" aria-hidden="true"></span> <span data-photo-caption>Quantum theory & computation</span></p>
+  <aside class="profile-aside" aria-label="Profile photograph">
+    <div class="portrait-frame"><img class="profile-image" data-photo src="assets/images/profile.jpg" width="900" height="900" alt="Portrait of Jorge Lorenzo Álvarez"></div>
+    <p class="portrait-caption"><span class="status-dot" aria-hidden="true"></span> <span data-photo-caption>Instituto de Física Teórica · IFT – CSIC</span></p>
   </aside>
 </section>
 <section class="content-section home-news" aria-labelledby="news-heading" data-news-section>
   <div class="section-heading"><div><p class="eyebrow">Latest updates</p><h2 id="news-heading">News</h2></div></div>
-  <div class="news-list" data-news hidden></div>
-  <p class="news-empty" data-news-empty>No news to share yet.</p>
-</section>
-<section class="content-section home-research" aria-labelledby="interests-heading">
-  <div class="section-heading"><div><p class="eyebrow">Research interests</p><h2 id="interests-heading">Three connected perspectives.</h2></div><a class="text-link" href="research.html">Explore my research <span aria-hidden="true">↗</span></a></div>
-  <div class="interest-list" data-interest-list>
-    <a class="interest-row" href="research.html#quantum-algorithms"><span class="item-number">01</span><h3>Quantum algorithms</h3><span aria-hidden="true">↗</span></a>
-    <a class="interest-row" href="research.html#quantum-information"><span class="item-number">02</span><h3>Quantum information</h3><span aria-hidden="true">↗</span></a>
-    <a class="interest-row" href="research.html#open-quantum-systems"><span class="item-number">03</span><h3>Open quantum systems</h3><span aria-hidden="true">↗</span></a>
+  <div class="news-list" data-news>
+    <article class="news-item"><time datetime="2026-10-05">Oct 5, 2026</time><p>I presented a poster on my work on local and global descriptions of Lindbladians at <a href="https://itce-11.hbar.es/" target="_blank" rel="noopener noreferrer">ITCE-11</a>. <a href="assets/documents/itce-11-2026-poster.pdf">View the poster (PDF)</a>.</p></article>
+    <article class="news-item"><time datetime="2026-09-30">Sep 30, 2026</time><p>We presented a poster about our group&#x27;s research at the <a href="https://quarc.csic.es/events/quantum-optics-for-quantum-technologies-workshop/" target="_blank" rel="noopener noreferrer">Quantum Optics for Quantum Technologies workshop</a>. <a href="assets/documents/quarc-2026-poster.pdf">View the poster (PDF)</a>.</p></article>
+    <article class="news-item"><time datetime="2026-09-01">Sep 1, 2026</time><p>New webpage!</p></article>
   </div>
+  <p class="news-empty" data-news-empty hidden>No news to share yet.</p>
 </section>
 <section class="content-section" aria-labelledby="selected-heading" data-selected-section hidden><div class="section-heading"><div><p class="eyebrow">Recent work</p><h2 id="selected-heading">Selected publications</h2></div><a class="text-link" href="publications.html">All publications <span aria-hidden="true">↗</span></a></div><div data-selected-publications></div></section>
 <div class="home-explore"><p>A little more about my work.</p><a href="research.html">Research <span aria-hidden="true">↗</span></a><a href="teaching.html">Teaching <span aria-hidden="true">↗</span></a><a href="materials.html">Materials <span aria-hidden="true">↗</span></a><a href="cv.html">Curriculum vitae <span aria-hidden="true">↗</span></a></div>
@@ -89,7 +84,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><span class="footer-name" data-name>Jorge Lorenzo Álvarez</span><span class="footer-affiliation" data-affiliation>Instituto de Física Teórica · IFT – CSIC</span></div>
-      <div class="footer-right"><a href="https://github.com/jlorenzoalvarez" data-github>GitHub <span aria-hidden="true">↗</span></a><span>© <span data-year>2026</span></span></div>
+      <div class="footer-right"><a href="https://github.com/jlorenzoalvarez" data-github target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><span>© <span data-year>2026</span></span></div>
     </div>
   </footer>
 </body>

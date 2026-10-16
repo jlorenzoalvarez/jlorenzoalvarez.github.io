@@ -12,8 +12,10 @@
 
   const stylesheet = document.querySelector('link[rel="stylesheet"]');
   if (stylesheet) {
-    const href = new URL('assets/css/' + (blue ? 'style2.css' : 'style.css'), siteRoot).href;
-    if (stylesheet.href !== href) stylesheet.href = href;
+    const href = new URL('assets/css/' + (blue ? 'style2.css' : 'style.css'), siteRoot);
+    const version = new URL(script.src, currentUrl).searchParams.get('v');
+    if (version) href.searchParams.set('v', version);
+    if (stylesheet.href !== href.href) stylesheet.href = href.href;
   }
   const favicon = document.querySelector('link[rel="icon"]');
   if (favicon) {

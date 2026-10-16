@@ -32,11 +32,16 @@ explícitamente el verde, usa `index.html?palette=green`.
 El archivo `assets/js/palette.js` aplica la variante y conserva la selección en
 los enlaces internos a páginas; los archivos PDF y enlaces externos no se modifican.
 
+Los enlaces a webs externas se abren en una pestaña nueva, tanto en los HTML
+como en el contenido generado desde `content.js`. La regla se aplica también
+al cambiar los filtros. Los enlaces internos y los de correo mantienen su
+comportamiento habitual.
+
 ## Organización de la web
 
 El menú principal contiene **About · Research · Teaching · Materials · CV**.
 
-- **About**: presentación personal y resumen.
+- **About**: biografía, foto, noticias y publicaciones seleccionadas (cuando haya artículos destacados).
 - **Research**: líneas y proyectos de investigación; navegación interna a
   **Publications** (artículos y preprints) y **Contributions** (charlas, pósteres,
   seminarios y congresos).
@@ -76,6 +81,15 @@ rótulos de navegación en los HTML. Si cambias toda la web a español, cambia t
 El archivo de contenido usa JavaScript: conserva las comillas, comas, corchetes
 y llaves. Los textos se insertan como texto normal, no como HTML. Escribe `\n`
 dentro de una cadena para separar párrafos en descripciones largas.
+
+En `bio`, cada párrafo puede ser texto o una lista que combine texto con enlaces
+como `{ label: "my CV", url: "cv.html" }`. No es necesario escribir HTML.
+
+En `research`, cada tema tiene `title`, `description`, `keywords` y `diagram`.
+Los esquemas disponibles son `gibbs` (preparación de estados de Gibbs), `recovery`
+(correlaciones y recuperación local) y `thermalization` (cadena de espines acoplada
+a un baño térmico). Son esquemas conceptuales en SVG, con etiquetas legibles y
+colores que siguen la paleta y el modo claro u oscuro de la web.
 
 ### Foto, correo y perfiles
 
@@ -132,8 +146,12 @@ primer artículo. `selected: true` hace que el artículo aparezca también en In
 ### Docencia: Teaching
 
 Edita `teachingIntro` y el array `teaching` de `content.js`. Cada entrada puede
-representar una asignatura, una clase o una colaboración docente. Se muestran en
-el orden en que las escribes; puedes colocar primero la docencia actual.
+representar una asignatura, una clase o una colaboración docente. Las entradas
+se agrupan por curso académico (`period`). Los cursos académicos conservan el
+orden de su primera aparición en la lista; coloca primero la docencia actual.
+Las asignaturas aparecen en una lista, con el título en negrita, la institución
+en la misma línea y los detalles de docencia como subviñetas.
+El campo opcional `url` enlaza el nombre de la asignatura a su guía docente.
 
 ```js
 teachingIntro: "Texto de presentación de tu docencia.",
@@ -187,8 +205,13 @@ talks: [
 
 Sustituye `AAAA-MM-DD` por una fecha real (año-mes-día). Las entradas se ordenan
 de la más reciente a la más antigua; las que no tienen fecha quedan al final.
-`type` es texto libre: por ejemplo `Invited talk`, `Contributed talk`, `Poster`
-o `Seminar`. Omite los enlaces que no correspondan. Solo `title` es necesario.
+La página permite filtrar por **All Contributions**, **Talks** o **Poster Sessions**,
+con el mismo diseño de filtros que Materials. `type` es texto libre: si contiene
+`Poster` (por ejemplo, `Poster presentation` o `Poster session`), la entrada aparece
+al filtrar por Poster Sessions; el resto aparece en Talks, incluidos `Invited talk`,
+`Contributed talk` y `Seminar`. El tipo se muestra en una etiqueta enmarcada.
+Los filtros conservan el orden por fecha. Una categoría sin entradas muestra una
+breve nota. Omite los enlaces que no correspondan. Solo `title` es necesario.
 
 ### Recursos compartidos: Materials
 
@@ -225,6 +248,12 @@ Solo `title` es obligatorio. Los recursos conservan el orden de la lista. Los
 enlaces pueden apuntar a archivos del sitio (`assets/documents/`) o a recursos
 externos, como GitHub. Sustituye los ejemplos por tus datos y guarda los archivos
 antes de enlazarlos. No se incluyen materiales de ejemplo en la web publicada.
+
+Para mostrar una miniatura junto al recurso, añade `preview` con la ruta de una
+imagen, por ejemplo `assets/images/quarc-2026-poster-preview.jpg`, y sus dimensiones
+en `previewWidth` y `previewHeight`. `previewAlt` permite personalizar el texto
+alternativo. La miniatura abre el primer enlace válido de `links`. En pantallas
+pequeñas se coloca encima del texto. Si omites `preview`, se muestra solo el texto.
 
 Una misma presentación puede enlazarse desde su contribución en `talks`, desde
 una clase en `teaching` y desde `materials`, usando la misma ruta: no necesitas
@@ -274,8 +303,12 @@ news: [
 
 Se ordenan por fecha y aparecen las cinco más recientes. La fecha usa `AAAA-MM-DD`.
 `url` es opcional: puede ser un enlace a un paper, un evento o un archivo local;
-si lo dejas vacío, la noticia se muestra como texto. La lista inicial está vacía
-para que publiques únicamente tus anuncios reales.
+si lo dejas vacío, la noticia se muestra como texto. Para integrar varios enlaces
+en una noticia, `text` puede ser una lista de texto y objetos `{ label, url }`,
+igual que los párrafos de `bio`. El póster de QUARC de la noticia del 30 de
+septiembre de 2026 está en `assets/documents/quarc-2026-poster.pdf` y se enlaza
+desde News y Materials. El póster de ITCE-11 de la noticia del 5 de octubre está
+en `assets/documents/itce-11-2026-poster.pdf` y también se enlaza desde ambas secciones.
 
 ## Publicar en GitHub Pages
 
