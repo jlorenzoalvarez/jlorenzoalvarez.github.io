@@ -307,8 +307,7 @@ si lo dejas vacío, la noticia se muestra como texto. Para integrar varios enlac
 en una noticia, `text` puede ser una lista de texto y objetos `{ label, url }`,
 igual que los párrafos de `bio`. El póster de QUARC de la noticia del 30 de
 septiembre de 2026 está en `assets/documents/quarc-2026-poster.pdf` y se enlaza
-desde News y Materials. El póster de ITCE-11 de la noticia del 5 de octubre está
-en `assets/documents/itce-11-2026-poster.pdf` y también se enlaza desde ambas secciones.
+desde News y Materials.
 
 ## Publicar en GitHub Pages
 
